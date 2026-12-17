@@ -37,11 +37,15 @@ class kamailio:
             KSR.registrar.save('location', 0)
             return 1
 
-        # Working as a Redirect server
+       # Working as a Redirect server
         if (msg.Method == "INVITE"):
             KSR.info("INVITE R-URI: " + KSR.pv.get("$ru") + "\n")
             KSR.info("        From: " + KSR.pv.get("$fu") +
                      " To: " + KSR.pv.get("$tu") + "\n")
+
+            if (KSR.pv.get("$fd") != local_domain):
+                KSR.sl.send_reply(403, "Forbidden")
+                return 1
 
             # A special destination with the objective of failing...
             if (KSR.pv.get("$tu") == "sip:nobody@sipnet.a"):
