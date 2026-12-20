@@ -37,7 +37,7 @@ class kamailio:
             KSR.registrar.save('location', 0)
             return 1
 
-       # Working as a Redirect server
+        # Working as a Redirect server
         if (msg.Method == "INVITE"):
             KSR.info("INVITE R-URI: " + KSR.pv.get("$ru") + "\n")
             KSR.info("        From: " + KSR.pv.get("$fu") +
@@ -55,12 +55,14 @@ class kamailio:
                 return 1
 
             if (KSR.pv.get("$td") != local_domain):
+                KSR.rr.record_route()  # BYE/ACK passam pelo proxy
                 KSR.tm.t_relay()
                 return 1
 
             if (KSR.pv.get("$td") == local_domain):
                 if (KSR.registrar.lookup("location") == 1):
                     KSR.info("  lookup changed R-URI to : " + KSR.pv.get("$ru") + "\n")
+                    KSR.rr.record_route()  # BYE/ACK passam pelo proxy
                     KSR.tm.t_relay()
                     return 1
                 else:
