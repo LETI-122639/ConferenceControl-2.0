@@ -1,0 +1,6 @@
+﻿=== antes do Bye do Leader (so o leader) (22:56:19)
+Channel                        Flags  User Profile     Bridge Profile   Menu             CallerID
+============================== ====== ================ ================ ================ ================
+PJSIP/anonymous-00000000              default_user     default_bridge   default_menu     leader
+=== depois do Bye do Leader (sala fechada) (22:56:42)
+No conference bridge named '2' found!
