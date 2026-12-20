@@ -1,0 +1,81 @@
+module conference-control {
+  yang-version 1.1;
+  namespace "urn:acme:operador:conference-control";
+  prefix cc;
+
+  organization
+    "ACME Operador - IGRS 2026/27";
+  contact
+    "ConferenceControl 2.0 Team";
+  description
+    "Modelo YANG para monitorizacao de Key Performance Indicators (KPI)
+     do servico suplementar de telecomunicacoes ConferenceControl 2.0
+     atraves do protocolo gNMI.";
+
+  grouping kpi-counters {
+    description
+      "Conjunto de indicadores de desempenho do servico de conferencias.";
+
+    leaf total-conferences {
+      type uint64;
+      default 0;
+      description
+        "Numero total de conferencias efetuadas com sucesso.";
+    }
+
+    leaf failed-conferences {
+      type uint64;
+      default 0;
+      description
+        "Numero de tentativas de conferencia que falharam por servidor
+         de conferencias indisponivel ou falha na rede.";
+    }
+
+    leaf rejected-conferences {
+      type uint64;
+      default 0;
+      description
+        "Numero de pedidos de conferencia recusados (exemplo: sala fechada,
+         rejeicao pelo team leader ou utilizador nao autorizado).";
+    }
+
+    leaf active-conferences {
+      type uint32;
+      default 0;
+      description
+        "Numero de sessoes de conferencia atualmente ativas.";
+    }
+
+    leaf last-updated {
+      type string;
+      description
+        "Instante (ISO-8601 UTC) da ultima atualizacao das metricas.";
+    }
+  }
+
+  container conference-control {
+    description
+      "Raiz de monitorizacao do servico ConferenceControl 2.0.";
+
+    container kpis {
+      config false;
+      description
+        "Metricas de desempenho expostas em modo
+         persistente e nao persistente.";
+
+      container persistent {
+        description
+          "Metricas armazenadas de forma persistente,
+           preservadas entre reinicios do servico.";
+        uses kpi-counters;
+      }
+
+      container non-persistent {
+        description
+          "Metricas armazenadas de forma nao persistente,
+           reiniciadas a zero quando o servico reinicia.";
+        uses kpi-counters;
+      }
+    }
+  }
+}
