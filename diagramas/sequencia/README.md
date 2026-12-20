@@ -15,18 +15,17 @@ Os enderecos IP, portas, branches e tags dos diagramas sao ilustrativos.
 | Destinatario nao registado | F23-F25 | Sim: 404 (+ ACK absorvido) | teste 3 |
 | Sala comum (membro do dominio) | INVITE `sip:common@acme.operador` | Sim: R-URI reescrito para `sip:common@conferencia:5070` (Asterisk ConfBridge, o "focus") | teste 5 |
 | Sala comum (utilizador externo) | 403 Forbidden + ACK | Sim: `$fd != SIP_DOMAIN` -> 403 | teste 6 |
-| Sala de equipa fechada (403) | INVITE `sip:team@acme.operador` | **Nao** (ver "Por implementar") | - |
-| Chefe abre a sala / aprovacao `#` (INFO) / rejeicao `*` (INFO, 603) | INVITE, MESSAGE, INFO | **Nao** | - |
+| Sala de equipa fechada | INVITE `sip:team@acme.operador` | Sim, mas responde **480 Temporarily Unavailable** (o diagrama mostra 403; o enunciado pede "temporariamente indisponivel") | `tests/sprint2/Teste_Sala_Equipa/` |
+| Chefe abre a sala / aprovacao `#` / rejeicao `*` (603) | INVITE, MESSAGE, INFO | Sim (`registrar-proxy-tm.py`, Asterisk ConfBridge 2). Aprovacao testada por MESSAGE; rejeicao por MESSAGE e por DTMF (INFO) | `tests/sprint2/Teste_Sala_Equipa/` |
 
 ## Diferencas intencionais entre diagrama e implementacao
 - Diagrama: servidor de conferencias em `focus@192.168.1.200:5070`. Implementacao: contentor Docker `conferencia` (Asterisk, porta 5070), alcancavel como `conferencia:5070` na rede `sipnet`. A porta coincide; o IP e ilustrativo.
 - Diagrama: o domínio é `acme.operador` (tal como o `SIP_DOMAIN` do compose).
 - O enunciado escreve o AoR do chefe como `leadear@acme.operador` (gralha); os diagramas seguem o enunciado.
 
-## Por implementar (aparece nos diagramas, nao no codigo)
-- Sala de equipa (`sip:team@acme.operador`): hoje um INVITE para `team` cai no `lookup` e recebe 404, e nao a resposta do diagrama.
-- Validacao por PIN 0000 via SIP MESSAGE (opcional): hoje um MESSAGE recebe 403 "Forbiden method".
-- Monitorizacao gNMI/KPIs e YANG: nao cobertos pelos diagramas.
+## Por implementar / fora dos diagramas de sequencia
+- Validacao por PIN 0000 via SIP MESSAGE (opcional no enunciado): nao implementada; um MESSAGE recebe 403 "Forbiden method".
+- Monitorizacao gNMI/KPIs e YANG: implementadas (`src/gnmi/`, `yang/`); o diagrama esta em `ConferenceControl_Sequencia_gNMI_YANG.pdf`.
 
 ## Nota sobre versoes
 No branch local `sprint1-diagrama-sequencia` existem tambem 4 PDFs de uma versao anterior (pastas `final/` e `explicado/`: F26-F66, 503 para sala fechada, MESSAGE para `#`/`*`). Estao desatualizados face ao ficheiro `completo` e nao foram incluidos aqui.
