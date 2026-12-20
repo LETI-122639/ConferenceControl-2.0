@@ -54,6 +54,13 @@ class kamailio:
                 KSR.tm.t_relay()
                 return 1
 
+            # Sala comum: utilizadores de acme.operador vao para o servidor de conferencias
+            if (KSR.pv.get("$td") == local_domain and KSR.pv.get("$rU").lower() == "common"):
+                KSR.pv.sets("$ru", "sip:common@conferencia:5070")
+                KSR.rr.record_route()  # BYE/ACK passam pelo proxy
+                KSR.tm.t_relay()
+                return 1
+
             if (KSR.pv.get("$td") != local_domain):
                 KSR.rr.record_route()  # BYE/ACK passam pelo proxy
                 KSR.tm.t_relay()

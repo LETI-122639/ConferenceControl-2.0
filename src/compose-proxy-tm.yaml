@@ -31,6 +31,22 @@ services:
       - ./scripts/registrar-proxy-tm.py:/etc/kamailio/app.py:ro
     restart: unless-stopped
 
+  conferencia:
+    image: andrius/asterisk:latest
+    container_name: conferencia
+    hostname: conferencia
+    networks:
+      sipnet:
+        aliases:
+          - focus.acme.operador
+    volumes:
+      - ./asterisk/pjsip.conf:/etc/asterisk/pjsip.conf:ro
+      - ./asterisk/extensions.conf:/etc/asterisk/extensions.conf:ro
+      - ./asterisk/confbridge.conf:/etc/asterisk/confbridge.conf:ro
+      - ./asterisk/rtp.conf:/etc/asterisk/rtp.conf:ro
+      - ./asterisk/modules.conf:/etc/asterisk/modules.conf:ro
+    restart: unless-stopped
+
   terminal_alice:
     image: twinkle:igrs_2026
     container_name: terminal_alice
