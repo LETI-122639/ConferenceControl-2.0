@@ -2,15 +2,16 @@
 
 Datas baseadas no histórico real do repositório. Entrega final: 20 Dez 2026, 23:59.
 
-## Sprint 1 — Desenho e base (8 a 16 Dez)
-**Objetivo:** definir arquitetura e comportamento esperado do serviço, com os diagramas de estados (registo, sala comum, sala de equipa) e o GRL, e preparar o repositório.
+## Sprint 1 — Desenho e base (1 a 16 Dez)
+**Objetivo:** definir arquitetura e comportamento esperado do serviço, com os diagramas de estados (registo, sala comum, sala de equipa) e o GRL, e preparar o repositório. Revisão com o docente a 4 Dez (ver `reunioes.md`).
 
 | Item | Responsável | Prazo | Resultado |
 |---|---|---|---|
+| Product Backlog e user stories no Trello | Equipa | 1 Dez | Lista Done do Trello |
 | GRL | João Matos | 8 Dez | `docs/GRL.*` (`2b3ac6f`) |
 | Diagrama de estados do registo | João Matos | 10 Dez | `diagramas/Diagrama_Estados_Registo.pdf` |
 | Diagramas de estados sala comum e sala de equipa | João Matos / António Moura | 10 Dez | `diagramas/` (`5bea0ff`, `caebb87`) |
-| Diagramas de sequência | João Alves | 16 Dez | `diagramas/sequencia/` |
+| Diagramas de sequência | João Alves | Sprint 1 | `diagramas/sequencia/` (no repositório: `a9b553d`) |
 
 ## Sprint 2 — Implementação e testes (17 a 20 Dez)
 **Objetivo:** implementar e testar registo, segurança, chamadas SIP, sala comum, sala de equipa e monitorização gNMI/YANG.

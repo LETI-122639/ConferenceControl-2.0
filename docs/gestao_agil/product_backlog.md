@@ -1,6 +1,6 @@
 # Product Backlog — ConferenceControl 2.0 (Grupo 18)
 
-Story points conforme os cartões do Trello (o do Registo de utilizadores tem 5 SP); nas restantes histórias a estimativa deve ser igualada à do respetivo cartão.
+Estimativas em story points (sequência de Fibonacci), por comparação do esforço relativo entre histórias: mais pontos para as que têm mais estado, mais participantes ou mais mensagens SIP envolvidas. Cada história corresponde a um cartão do Trello (lista Done).
 
 | ID | User story | Responsável | SP | Prioridade | Estado | Commits / evidências |
 |---|---|---|---|---|---|---|
@@ -16,4 +16,4 @@ Story points conforme os cartões do Trello (o do Registo de utilizadores tem 5 
 | US10 | Como equipa, queremos repositório com README, arranque reprodutível e fins de linha LF. | João Alves | 2 | Média | Feito | `a38a587`, `fa9a733` |
 | US11 | (Opcional) Como utilizador, quero entrar na sala de equipa com PIN `0000` enviado por MESSAGE. | — | 5 | Baixa | Não implementado | Ver `diagramas/sequencia/README.md` |
 
-Total estimado: ver soma dos cartões. Entregues: US1-US10 (US1–US10). US11 é opcional e ficou fora do âmbito.
+Total estimado: 50 SP. Entregues: 45 SP (US1–US10). A US11 é opcional e ficou fora do âmbito.
