@@ -10,6 +10,8 @@ services:
     environment:
       - SIP_DOMAIN=acme.operador
       - WITH_DB=no
+      - KPI_HOST=gnmi_server
+      - KPI_UDP_PORT=9999
     volumes:
       - ./scripts/app.cfg:/etc/kamailio/kamailio.cfg:ro
       - ./scripts/registrar-proxy-tm.py:/etc/kamailio/app.py:ro
@@ -98,6 +100,40 @@ services:
       - sipnet
     restart: unless-stopped
 
+  terminal_leader:
+    image: twinkle:igrs_2026
+    container_name: terminal_leader
+    hostname: sipnet.leader
+    volumes:
+      - ./config/Leader.cfg:/tmp/twinkle/Leader.cfg:ro
+      - ./config/twinkle_leader.sys:/tmp/twinkle/twinkle.sys:ro
+      - ./scripts_aux/.asoundrc:/root/.asoundrc:ro
+      - ./scripts_aux/start.sh:/root/start.sh:ro
+      - twinkle-leader:/root/.twinkle
+    environment:
+      - DISPLAY=host.docker.internal:0
+    entrypoint: ["sh", "/root/start.sh"]
+    networks:
+      - sipnet
+    restart: unless-stopped
+
+  gnmi_server:
+    build:
+      context: ./gnmi
+    container_name: gnmi_server
+    hostname: gnmi.acme.operador
+    environment:
+      - GNMI_PORT=50051
+      - KPI_UDP_PORT=9999
+      - KPI_DB_PATH=/data/kpis.db
+    ports:
+      - "50051:50051"
+    volumes:
+      - gnmi-data:/data
+    networks:
+      - sipnet
+    restart: unless-stopped
+
 networks:
   sipnet:
     driver: bridge
@@ -106,3 +142,5 @@ volumes:
   twinkle-alice:
   twinkle-bob:
   twinkle-carol:
+  twinkle-leader:
+  gnmi-data:
