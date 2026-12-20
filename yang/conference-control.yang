@@ -1,0 +1,97 @@
+module conference-control {
+  yang-version 1.1;
+  namespace "urn:acme:operador:conference-control";
+  prefix cc;
+
+  organization
+    "ACME Operador - IGRS 2026/27";
+  contact
+    "ConferenceControl 2.0 Team";
+  description
+    "Modelo YANG para monitorizacao de Key Performance Indicators (KPI)
+     do servico de telecomunicacoes ConferenceControl 2.0
+     atraves do protocolo gNMI.";
+
+  revision 2026-12-20 {
+    description
+      "Versao inicial do modelo YANG de KPIs (persistentes e nao persistentes)
+       do servico ConferenceControl 2.0.";
+  }
+
+  grouping kpi-counters {
+    description
+      "Conjunto de indicadores de desempenho do servico de conferencias.";
+
+    leaf total-conferences {
+      type uint64;
+      description
+        "Numero total de conferencias efetuadas com sucesso.";
+    }
+
+    leaf failed-conferences {
+      type uint64;
+      description
+        "Numero total de tentativas de conferencia que falharam (soma de
+         falhas por indisponibilidade do servidor e falhas na rede).";
+    }
+
+    leaf failed-server-unavailable {
+      type uint64;
+      description
+        "Numero de tentativas de conferencia que falharam devido a
+         indisponibilidade do servidor de conferencias.";
+    }
+
+    leaf failed-network {
+      type uint64;
+      description
+        "Numero de tentativas de conferencia que falharam devido a
+         problemas na rede (ex.: timeout SIP sem resposta ou falha de encaminhamento).";
+    }
+
+    leaf rejected-conferences {
+      type uint64;
+      description
+        "Numero de pedidos de conferencia recusados (exemplo: sala fechada,
+         rejeicao pelo team leader ou utilizador nao autorizado).";
+    }
+
+    leaf active-conferences {
+      type uint32;
+      description
+        "Numero de sessoes de conferencia atualmente ativas.";
+    }
+
+    leaf last-updated {
+      type string;
+      description
+        "Instante (ISO-8601 UTC) da ultima atualizacao das metricas.";
+    }
+  }
+
+  container conference-control {
+    description
+      "Raiz de monitorizacao do servico ConferenceControl 2.0.";
+
+    container kpis {
+      config false;
+      description
+        "Metricas de desempenho expostas em modo
+         persistente e nao persistente.";
+
+      container persistent {
+        description
+          "Metricas armazenadas de forma persistente em disco,
+           preservadas entre reinicios do servico.";
+        uses kpi-counters;
+      }
+
+      container non-persistent {
+        description
+          "Metricas armazenadas de forma nao persistente em memoria RAM,
+           reiniciadas a zero quando o servico reinicia.";
+        uses kpi-counters;
+      }
+    }
+  }
+}
